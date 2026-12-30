@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muthukumar P | Merchant risk and fraud</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef2f6;--card:#fff;--ink:#14213d;--soft:#52607a;--line:#c9d2df;--blue:#2547d0;
+--met:#1e8e5a;--late:#d98a00;--breach:#c2362b;--due:#7a3fb0;--open:#8b98ad;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1a30;--card:#172441;--ink:#eef2f8;--soft:#aab6cc;--line:#31415f;--blue:#8aa2ff;color-scheme:dark}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:18px/1.65 "Source Serif 4",Georgia,serif}
+.wrap{max-width:1040px;margin:auto;padding:0 22px}
+h1,h2,h3,nav,button,.sans,dt{font-family:Archivo,Arial,sans-serif}
+a{color:var(--blue);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+nav{display:flex;flex-wrap:wrap;gap:22px;padding:22px 0;font-size:15px}
+nav a{color:var(--ink);text-decoration:none}
+nav b{margin-right:auto}
+h1{font-size:clamp(44px,9vw,104px);line-height:.95;font-stretch:120%;font-weight:800;margin:48px 0 22px;letter-spacing:-.02em}
+.lead{font-size:22px;max-width:36em;color:var(--soft)}
+h2{font-size:34px;font-stretch:115%;line-height:1.15;margin-bottom:18px}
+h3{font-size:20px;margin-bottom:4px}
+section{padding:72px 0;border-top:1px solid var(--line)}
+header{padding-bottom:64px}
+.board{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:24px;margin-top:40px}
+.tiles{display:grid;grid-template-columns:repeat(20,1fr);gap:5px;margin:18px 0}
+.tiles i{aspect-ratio:1;border-radius:2px;background:var(--c);transition:opacity .2s}
+.tiles i.dim{opacity:.13}
+.keys{display:flex;flex-wrap:wrap;gap:8px}
+button{font-size:14px;background:none;color:var(--ink);border:1px solid var(--line);border-radius:30px;padding:7px 14px;cursor:pointer}
+button::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:8px;background:var(--c,var(--ink))}
+button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.note{font-size:15px;color:var(--soft);margin-top:14px}
+.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin:28px 0}
+.flow div{border-top:4px solid var(--blue);padding-top:14px}
+.job{display:grid;grid-template-columns:200px 1fr;gap:28px;margin-bottom:36px}
+.job p.sans{font-size:15px;color:var(--soft)}
+ul{padding-left:20px}
+dl{display:grid;grid-template-columns:200px 1fr;gap:14px 28px}
+dt{font-weight:700;font-size:16px}
+footer{padding:64px 0;border-top:1px solid var(--line)}
+@media(max-width:700px){.flow,.job,dl{grid-template-columns:1fr}.tiles{grid-template-columns:repeat(10,1fr)}dl{gap:4px}dd{margin-bottom:14px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* bold theme and motion */
+:root{--bg:#17124a;--card:#221b66;--ink:#f6f4ff;--soft:#c3bdf0;--line:#3d3494;--blue:#4de1ff;--met:#3ddc97;--late:#ffd23f;--breach:#ff6b6b;--due:#c58bff;--open:#8f9bd9;color-scheme:dark}
+.hero{position:relative;min-height:88vh;display:flex;flex-direction:column;justify-content:center}
+#net{position:absolute;top:0;bottom:0;left:50%;width:100vw;height:100%;transform:translateX(-50%);z-index:-1;opacity:.75}
+body{overflow-x:hidden}
+h1 span{display:inline-block;animation:rise .9s cubic-bezier(.2,.9,.2,1.2) backwards;animation-delay:calc(var(--i)*.11s)}
+@keyframes rise{from{opacity:0;transform:translateY(60px) rotate(8deg)}}
+h2{color:var(--late)}
+.board{box-shadow:12px 12px 0 var(--breach)}
+.tiles i{animation:pop .5s backwards;animation-delay:calc(var(--n)*22ms)}
+@keyframes pop{from{transform:scale(0) rotate(180deg)}}
+.flow div{background:var(--card);padding:20px;border-radius:6px;transition:transform .25s,box-shadow .25s}
+.flow div:hover{transform:translateY(-10px) rotate(-1.5deg);box-shadow:8px 8px 0 var(--blue)}
+.flow div:nth-child(2){border-color:var(--late)}.flow div:nth-child(3){border-color:var(--met)}
+.ticker{overflow:hidden;white-space:nowrap;background:var(--late);color:#17124a;padding:14px 0;font:700 20px Archivo,Arial;margin:0 calc(50% - 50vw)}
+.ticker div{display:inline-block;animation:slide 22s linear infinite}
+.ticker span{margin-right:44px}
+@keyframes slide{to{transform:translateX(-50%)}}
+.reveal{opacity:0;transform:translateX(-50px);transition:opacity .7s,transform .7s}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.reveal{opacity:1;transform:none}}
+.where{margin:20px 0}
+.cv{display:inline-block;margin-top:8px;background:var(--late);color:#17124a;font:700 17px Archivo,Arial;padding:13px 24px;border-radius:6px;text-decoration:none;box-shadow:6px 6px 0 var(--breach);transition:transform .2s}
+.cv:hover{transform:translate(-3px,-3px)}
+.cols{display:grid;grid-template-columns:1.7fr 1fr;gap:40px;margin-bottom:48px}
+.cols li{margin-bottom:10px}
+.when{font-size:15px;color:var(--soft)}
+.award{background:var(--card);border-left:5px solid var(--late);border-radius:6px;padding:18px;margin-bottom:16px}
+@media(max-width:700px){.cols{grid-template-columns:1fr}}
+
+/* extra motion and hover */
+#bar{position:fixed;top:0;left:0;height:5px;width:100%;background:var(--breach);transform-origin:0 0;transform:scaleX(0);z-index:9}
+.type{font:700 22px Archivo,Arial;color:var(--blue);min-height:1.7em;margin-bottom:8px}
+.type::after{content:"|";animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding:56px 0}
+.stats div{background:var(--card);border-radius:6px;padding:18px;transition:transform .25s,box-shadow .25s}
+.stats div:hover{transform:translateY(-8px);box-shadow:6px 6px 0 var(--met)}
+.stats b{display:block;font:800 44px Archivo,Arial;color:var(--late)}
+nav a{background:linear-gradient(var(--late),var(--late)) 0 100%/0 2px no-repeat;transition:background-size .3s}
+nav a:hover{background-size:100% 2px}
+.cols li{transition:transform .2s,color .2s}
+.cols li:hover{transform:translateX(8px);color:var(--blue)}
+.award{transition:transform .25s,box-shadow .25s}
+.award:hover{transform:scale(1.04) rotate(1deg);box-shadow:8px 8px 0 var(--breach)}
+.tiles i:hover{transform:scale(1.5)}
+button:hover{transform:translateY(-3px)}
+.game{background:var(--card);border-radius:6px;padding:28px;box-shadow:12px 12px 0 var(--blue)}
+.case{font-size:22px;min-height:4em;margin:12px 0}
+.pick{display:flex;flex-wrap:wrap;gap:12px}
+.shake{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
+@media(max-width:700px){.stats{grid-template-columns:1fr 1fr}}
+
+/* wide screens */
+.wrap{max-width:1440px;padding:0 clamp(16px,4vw,64px)}
+@media(min-width:1000px){
+ .hero{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:center;align-content:center}
+ .hero h1{font-size:clamp(52px,5.6vw,92px);margin-top:0}
+ .hero .board{margin-top:0}
+ .hero .tiles{grid-template-columns:repeat(12,1fr)}
+ #project,#experience,#skills,#game{display:grid;grid-template-columns:1fr;column-gap:56px}
+ #skills{grid-template-columns:1fr 2.5fr}
+ #game{grid-template-columns:1fr 2fr;align-items:start}
+ #game>.note{grid-column:2}
+ #project .flow div{padding:28px}
+}
+/* phones */
+.hero>*{min-width:0}
+a{overflow-wrap:anywhere}
+@media(max-width:700px){
+ body{font-size:17px}
+ nav{gap:14px;font-size:14px}
+ nav b{width:100%}
+ .hero{min-height:0;padding-bottom:40px}
+ h1{font-size:clamp(36px,12vw,52px);font-stretch:100%;margin-top:24px}
+ h2{font-size:28px}
+ .lead{font-size:19px}
+ .type{font-size:18px}
+ section{padding:48px 0}
+ .board,.game{padding:18px;box-shadow:6px 6px 0 var(--breach)}
+ .stats{padding:40px 0;gap:12px}
+ .stats b{font-size:34px}
+ .pick button{flex:1;padding:12px}
+ .cv{display:block;text-align:center}
+ .reveal{transform:translateY(24px)}
+ .reveal.in{transform:none}
+}
+/* big animated name */
+.name{font:800 clamp(38px,11.5vw,66px)/1.15 Archivo,Arial;margin:16px 0 8px;white-space:nowrap}
+.name span{display:inline-block;background:linear-gradient(120deg,#ffd23f,#ff6b6b,#c58bff,#4de1ff,#ffd23f) 0 0/600% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:drop .8s cubic-bezier(.2,.9,.2,1.4) backwards,shine 6s linear infinite;animation-delay:calc(var(--i)*.08s),calc(var(--i)*-.25s);transition:transform .2s}
+.name span:hover{transform:translateY(-14px) scale(1.2) rotate(-6deg)}
+@keyframes drop{from{opacity:0;transform:translateY(-70px) scale(2)}}
+@keyframes shine{to{background-position:120% 0}}
+.hero h1{font-size:clamp(30px,3.4vw,50px);margin:0 0 16px;font-stretch:100%}
+@media(min-width:1000px){.name{font-size:clamp(56px,5.6vw,88px)}.hero h1{font-size:clamp(30px,3vw,46px)}}
+</style>
+</head>
+<body>
+<div id="bar" aria-hidden="true"></div>
+<div class="wrap">
+<nav aria-label="Main">
+  <b>Muthukumar P</b>
+  <a href="#project">Project</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+</nav>
+
+<header class="hero">
+  <canvas id="net" aria-hidden="true"></canvas>
+  <div class="intro">
+  <p class="name" aria-label="Muthukumar P"><span style="--i:0" aria-hidden="true">M</span><span style="--i:1" aria-hidden="true">u</span><span style="--i:2" aria-hidden="true">t</span><span style="--i:3" aria-hidden="true">h</span><span style="--i:4" aria-hidden="true">u</span><span style="--i:5" aria-hidden="true">k</span><span style="--i:6" aria-hidden="true">u</span><span style="--i:7" aria-hidden="true">m</span><span style="--i:8" aria-hidden="true">a</span><span style="--i:9" aria-hidden="true">r</span> <span style="--i:11" aria-hidden="true">P</span></p>
+  <h1><span style="--i:0">I</span> <span style="--i:1">look</span> <span style="--i:2">into</span> <span style="--i:3">risky</span> <span style="--i:4">merchant</span> <span style="--i:5">activity.</span></h1>
+  <p class="type" id="type"></p>
+  <p class="lead">Risk analyst in Bengaluru working on merchant risk and fraud, with 1.5 years in fintech. I also build small tools with SQL, Power BI and Python.</p>
+
+  <p class="sans where">Bengaluru, India<br><a href="tel:+919751069912">+91 97510 69912</a></p>
+  <p><a class="cv" href="Muthukumar_P_Merchant_Risk_Operations_Resume.pdf" download>Download my resume</a></p>
+  </div>
+
+  <div class="board">
+    <h3>60 document requests, one square each</h3>
+    <p class="note">Choose a status to see how many there are. A snapshot of dummy data from my DocTrack project.</p>
+    <div class="tiles" id="tiles" aria-hidden="true"></div>
+    <div class="keys" id="keys"></div>
+    <p class="note sans" id="summary" aria-live="polite"></p>
+  </div>
+</header>
+
+<div class="ticker" aria-hidden="true"><div><span>Fraud investigation</span><span>Transaction monitoring</span><span>KYC</span><span>Chargebacks</span><span>SQL</span><span>Power BI</span><span>Python</span><span>Fraud investigation</span><span>Transaction monitoring</span><span>KYC</span><span>Chargebacks</span><span>SQL</span><span>Power BI</span><span>Python</span></div></div>
+
+<div class="stats"><div><b data-to="25" data-end="+">25+</b>alerted accounts a day</div><div><b data-to="95" data-end="%">95%</b>tickets closed within SLA</div><div><b data-to="100" data-end="%">100%</b>quality score recognised</div><div><b data-to="50" data-end="">50</b>dummy merchants in DocTrack</div></div>
+
+<section id="project">
+  <h2>DocTrack: which document needs a follow-up?</h2>
+  <p>A personal project that tracks documents requested from merchants, their deadlines and the cases still waiting. All data is made up, and I built it with help from an AI assistant.</p>
+  <div class="flow">
+    <div><h3>MySQL</h3><p>Views flag each request's status. Triggers block a document due date later than the case deadline.</p></div>
+    <div><h3>Power BI</h3><p>A dashboard for pending follow-ups, turnaround breaches and on-time rate.</p></div>
+    <div><h3>Python</h3><p>Exports pending cases to Excel with a reminder written for each one.</p></div>
+  </div>
+  <p><a href="https://github.com/MUTHUKUMAR178/doctrack-sql-powerbi">Read the DocTrack code on GitHub</a></p>
+</section>
+
+<section id="experience">
+  <div class="cols">
+    <div>
+      <h2>Experience</h2>
+      <p class="sans when">July 2025 to present, Bengaluru</p>
+      <h3>Customer Relationship Executive, Risk Operations</h3>
+      <p>1Point1 Solutions, on the Razorpay process</p>
+      <ul>
+        <li>Selected as a Pilot Batch member for the launch of the Risk Operations process, contributing to process readiness and operational setup.</li>
+        <li>Monitor 25+ alerted merchant accounts daily, reviewing business activity, website or app, MCC, transaction volumes and risk history, with a 95–100% quality score.</li>
+        <li>Investigate 30–40 merchant risk tickets daily (held payouts, policy violations, merchant queries) per SOPs, making documented risk-based decisions, with 95% closed within SLA.</li>
+        <li>Monitor transactions and analyse fraud risk using transaction patterns, volume anomalies and risk ratios.</li>
+        <li>Carry out KYC verification, merchant due diligence and enhanced due diligence to assess business legitimacy and identify high-risk merchants.</li>
+        <li>Validate documents and clarifications from merchants and buyers by phone and email.</li>
+        <li>Escalate high-risk cases with supporting evidence to senior reviewers, documenting decisions for audit readiness and compliance.</li>
+        <li>Tested workflows during the pilot and suggested improvements to tracking.</li>
+      </ul>
+    </div>
+    <aside>
+      <h2>Achievements</h2>
+      <div class="award"><h3>Star Performer</h3><p>June 2026, Merchant Risk Investigation</p></div>
+      <div class="award"><h3>Best Quality Performer</h3><p>January to March 2026</p></div>
+      <div class="award"><h3>100% quality score</h3><p>Recognised for consistent contribution, and for identifying emerging fraud trends to help prevent potential loss.</p></div>
+      <div class="award"><h3>AML Fundamentals, 100%</h3><p>WorldAML Academy, June 2026</p></div>
+    </aside>
+  </div>
+  <div class="job">
+    <p class="sans">2021 to 2025<br>Coimbatore</p>
+    <div>
+      <h3>B.E.Electronics and Communication Engineering</h3>
+      <p>SNS College of Technology. CGPA 7.77</p>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <h2>Skills</h2>
+  <dl>
+    <dt>Risk and fraud</dt><dd>Fraud investigation, transaction monitoring, merchant risk, chargebacks</dd>
+    <dt>Compliance</dt><dd>AML, KYC, due diligence</dd>
+    <dt>Tools</dt><dd>SQL, MySQL, Excel, Power BI, Freshdesk, Python (learning)</dd>
+    <dt>Certification</dt><dd>AML Fundamentals, WorldAML Academy, June 2026</dd>
+  </dl>
+</section>
+
+<section id="game">
+  <h2>Spot the risk</h2>
+  <div class="game" id="box">
+    <p class="sans" id="step"></p>
+    <p class="case" id="case"></p>
+    <div class="pick"><button type="button" data-a="0">Looks normal</button><button type="button" data-a="1">Investigate</button></div>
+    <p class="note" id="why" aria-live="polite"></p>
+  </div>
+  <p class="note">Made-up examples. Real reviews need much more evidence.</p>
+</section>
+
+<footer id="contact">
+  <h2>Let's talk about risk roles</h2>
+  <p>Bengaluru, India<br><a href="tel:+919751069912">+91 97510 69912</a><br><a href="mailto:muthukumarp178@gmail.com">muthukumarp178@gmail.com</a><br>
+  <a href="https://www.linkedin.com/in/muthukumarp76">Connect on LinkedIn</a><br>
+  <a href="https://github.com/MUTHUKUMAR178">See my GitHub</a></p>
+  <p><a class="cv" href="Muthukumar_P_Merchant_Risk_Operations_Resume.pdf" download>Download my resume</a></p>
+</footer>
+</div>
+
+<script>
+// Change these numbers if your dashboard changes
+const groups = [
+  ["Met", 34, "--met"], ["Submitted late", 11, "--late"], ["Breached", 8, "--breach"],
+  ["Due soon", 4, "--due"], ["Open", 3, "--open"]
+];
+const tiles = document.getElementById("tiles");
+const keys = document.getElementById("keys");
+const summary = document.getElementById("summary");
+const total = groups.reduce((sum, g) => sum + g[1], 0);
+
+for (const [name, count, color] of groups) {
+  for (let i = 0; i < count; i++) {
+    const tile = document.createElement("i");
+    tile.dataset.name = name;
+    tile.style.setProperty("--c", `var(${color})`);
+    tiles.append(tile);
+  }
+}
+
+function show(choice) {
+  for (const t of tiles.children) t.classList.toggle("dim", choice !== "All" && t.dataset.name !== choice);
+  for (const b of keys.children) b.setAttribute("aria-pressed", b.dataset.name === choice);
+  const found = groups.find(g => g[0] === choice);
+  summary.textContent = found ? `${found[0]}: ${found[1]} of ${total} requests` : `All ${total} requests`;
+}
+
+for (const [name, , color] of [["All"], ...groups]) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.textContent = name;
+  button.dataset.name = name;
+  if (color) button.style.setProperty("--c", `var(${color})`);
+  button.onclick = () => show(name);
+  keys.append(button);
+}
+show("All");
+
+[...tiles.children].forEach((t, i) => t.style.setProperty("--n", i));
+
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// Sections slide in as you scroll
+if (!still && "IntersectionObserver" in window) {
+  const watcher = new IntersectionObserver(list => list.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add("in"); watcher.unobserve(e.target); }
+  }), { threshold: 0.15 });
+  document.querySelectorAll(".flow div, .job, dl, .award, .cols li").forEach(el => { el.classList.add("reveal"); watcher.observe(el); });
+}
+
+// Linked accounts network; red dots are the flagged ones
+const canvas = document.getElementById("net"), ctx = canvas.getContext("2d");
+const mouse = { x: -999, y: -999 };
+let dots = [], w, h;
+function setup() {
+  w = canvas.width = canvas.clientWidth; h = canvas.height = canvas.clientHeight;
+  dots = Array.from({ length: Math.min(80, w / 16) | 0 }, (_, i) => ({
+    x: Math.random() * w, y: Math.random() * h,
+    dx: Math.random() - 0.5, dy: Math.random() - 0.5, flag: i % 11 === 0
+  }));
+}
+function draw() {
+  ctx.clearRect(0, 0, w, h);
+  for (const [i, a] of dots.entries()) {
+    a.x += a.dx; a.y += a.dy;
+    if (a.x < 0 || a.x > w) a.dx *= -1;
+    if (a.y < 0 || a.y > h) a.dy *= -1;
+    for (const b of [...dots.slice(i + 1), mouse]) {
+      const d = Math.hypot(a.x - b.x, a.y - b.y);
+      if (d < 120) {
+        ctx.strokeStyle = `rgba(77,225,255,${(1 - d / 120) * 0.5})`;
+        ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+      }
+    }
+    ctx.fillStyle = a.flag ? "#ff6b6b" : "#4de1ff";
+    ctx.beginPath();
+    ctx.arc(a.x, a.y, a.flag ? 4 + Math.sin(Date.now() / 250) * 2 : 2.5, 0, 7);
+    ctx.fill();
+  }
+  if (!still) requestAnimationFrame(draw);
+}
+addEventListener("pointermove", e => {
+  const r = canvas.getBoundingClientRect();
+  mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top;
+});
+addEventListener("resize", () => { setup(); if (still) draw(); });
+setup(); draw();
+</script>
+
+<script>
+// Typing effect
+const roles = ["Fraud investigation", "Transaction monitoring", "KYC and due diligence", "Learning Python"];
+const typeBox = document.getElementById("type");
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let r = 0, n = 0, step = 1;
+function type() {
+  n += step;
+  typeBox.textContent = roles[r].slice(0, n);
+  let wait = step > 0 ? 80 : 35;
+  if (n === roles[r].length) { step = -1; wait = 1400; }
+  if (n === 0) { step = 1; r = (r + 1) % roles.length; }
+  setTimeout(type, wait);
+}
+calm ? typeBox.textContent = roles[0] : type();
+
+// Scroll progress bar
+addEventListener("scroll", () => {
+  const max = document.documentElement.scrollHeight - innerHeight;
+  document.getElementById("bar").style.transform = `scaleX(${max ? scrollY / max : 0})`;
+});
+
+// Numbers count up when seen
+if (!calm && "IntersectionObserver" in window) {
+  const seen = new IntersectionObserver(list => list.forEach(e => {
+    if (!e.isIntersecting) return;
+    seen.unobserve(e.target);
+    const to = +e.target.dataset.to; let i = 0;
+    const timer = setInterval(() => {
+      i += Math.ceil(to / 40);
+      e.target.textContent = Math.min(i, to) + e.target.dataset.end;
+      if (i >= to) clearInterval(timer);
+    }, 30);
+  }));
+  document.querySelectorAll(".stats b").forEach(el => seen.observe(el));
+}
+
+// Spot the risk game
+const cases = [
+  ["A bakery takes many small payments, with a rise during a festival week.", 0, "A seasonal rise can be normal if it matches the business."],
+  ["A new shop jumps from a few thousand rupees a day to several lakhs, with no clear reason.", 1, "A sudden jump needs a check of documents and transaction patterns."],
+  ["A local supplier's payments suddenly grow many times over. Customers say they received service, but their answers sound scripted, and a closely linked account shows the same pattern.", 1, "Positive feedback alone is not enough. Check licences, where payments come from and linked accounts."],
+  ["One card is tried many times with tiny amounts within minutes.", 1, "This can be a sign of card testing."]
+];
+let c = 0, score = 0, done = false;
+const box = document.getElementById("box"), why = document.getElementById("why");
+function ask() {
+  document.getElementById("step").textContent = `Case ${c + 1} of ${cases.length}`;
+  document.getElementById("case").textContent = cases[c][0];
+}
+box.querySelectorAll("button").forEach(b => b.onclick = () => {
+  if (done) return;
+  const right = +b.dataset.a === cases[c][1];
+  score += right;
+  why.textContent = (right ? "Correct. " : "Not quite. ") + cases[c][2];
+  if (!right) { box.classList.remove("shake"); void box.offsetWidth; box.classList.add("shake"); }
+  done = true;
+  setTimeout(() => {
+    done = false; c++;
+    if (c === cases.length) { why.textContent = `You got ${score} of ${cases.length}.`; c = 0; score = 0; }
+    else why.textContent = "";
+    ask();
+  }, 2600);
+});
+ask();
+</script>
+</body>
+</html>
