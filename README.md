@@ -8,6 +8,6 @@
 
 **Certification:** AML Fundamentals – WorldAML Academy
 
-📫 [LinkedIn](https://linkedin.com/in/muthukumar76) | [GitHub](https://github.com/MUTHUKUMAR178)
+📫 [LinkedIn](https://linkedin.com/in/muthukumarp76) | [GitHub](https://github.com/MUTHUKUMAR178)
 
 *Passionate about risk analysis, data-driven problem-solving and continuous learning.*
